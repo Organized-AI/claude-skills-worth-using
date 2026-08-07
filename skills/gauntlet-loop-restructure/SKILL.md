@@ -27,7 +27,8 @@ See `references/template.md` for the fill-in-the-blank version and `references/w
 4. **Enumerate AREAS.** 4–7 concrete sub-domains of the thing (e.g. for a game: textures, physics, sound design, UI/UX, level design, enemy AI; for a marketing site: copy, visual design, page speed, conversion flow, mobile responsiveness). These become the fan-out units in paragraph 2 — don't invent more than what a sub-agent could meaningfully own.
 5. **Identify constraints** (tech stack, platform, format) the user mentioned or that are obviously implied. Only state what's known; don't fabricate a stack.
 6. **Write the 3 paragraphs** using the template. Keep it tight — the original is 152 words. Do not add extra paragraphs, headers, bullet points, or meta-commentary inside the prompt itself; the whole point is that it's one dense, plain-prose ask.
-7. **Output as a single copy-pasteable block**, followed by a one-line note on what reference/assumption you picked if you had to infer one, and an offer to adjust.
+7. **If the THING touches live Cloudflare infra** (Workers deploy, D1 migrations, KV/R2 writes, secrets, queues, Workers Assets publish), apply the infra gate — see `references/cloudflare-workers-gate.md` — before finalizing paragraph 2.
+8. **Output as a single copy-pasteable block**, followed by a one-line note on what reference/assumption you picked if you had to infer one, and an offer to adjust.
 
 ## Rules
 
@@ -37,3 +38,4 @@ See `references/template.md` for the fill-in-the-blank version and `references/w
 - The comparison in paragraph 3 must be blind — this is what stops the critic from grading its sibling agent's homework charitably.
 - If the request has no plausible external reference (e.g. something wholly novel with no comparable), say so plainly and offer the closest proxy rather than silently omitting paragraph 1's bar.
 - This is a prompt-writing skill, not a build-execution skill. Do not fan out actual sub-agents or start looping unless the user separately asks you to run the resulting prompt.
+- **Cloudflare Workers infra gate:** whenever the build writes to live Cloudflare resources (deploy, D1 migrations, KV/R2 writes, secrets, queues, Workers Assets publish), the loop must stop and get explicit confirmation before any Wrangler CLI operation executes — sub-agents iterate freely against code and local preview (`wrangler dev`) plus read-only MCP calls, but never against live infra unattended. See `references/cloudflare-workers-gate.md` for the exact clause to insert and worked example. This mirrors the existing Wrangler CLI boundary: MCP can read (KV/D1/R2/list Workers), Wrangler-required writes always get a human gate.
