@@ -649,3 +649,7 @@ For questions, issues, or suggestions:
 **Maintained By:** Organized AI Team  
 **Version:** 3.0.0 (Now with 11 production-ready skills!)  
 **Total Skills:** 11 (4 original + 7 new)
+
+---
+
+Maintained by Jordaaan Hill ([LinkedIn](https://www.linkedin.com/in/jordaaanhill)).
